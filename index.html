@@ -237,7 +237,7 @@
     const pageOpenedAt = Date.now();
 
     let pageViewTracked = false;
-    let Tracked = false;
+    let leadTracked = false;
     let navigationStarted = false;
     let humanInteractionDetected = false;
 
@@ -551,20 +551,20 @@
 
 
         /* ==========================
-           META  EVENT
+           META lead EVENT
         ========================== */
 
         if (
 
             isQualifiedClick &&
 
-            !Tracked &&
+            !leadTracked &&
 
             typeof window.fbq === 'function'
 
         ) {
 
-            fbq('track', '', {
+            fbq('track', 'lead', {
 
                 value: 0,
 
@@ -580,7 +580,7 @@
             });
 
 
-            Tracked = true;
+            leadTracked = true;
         }
 
 
